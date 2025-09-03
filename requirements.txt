@@ -1,0 +1,9 @@
+langchain==0.3.27
+langchain-community==0.3.29
+pyyaml==6.0
+openai
+requests
+celery
+redis
+fastapi
+uvicorn

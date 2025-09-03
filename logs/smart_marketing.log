@@ -1,0 +1,1995 @@
+2025-09-02 14:26:51,333 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:28:45,194 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:28:46,027 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 14:28:46,095 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 14:28:46,162 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 14:28:46,296 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 14:28:46,361 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 14:28:46,428 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 14:28:46,428 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 14:28:46,429 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:28:46,429 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:28:46,429 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 14:29:21,405 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 14:29:21,414 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 14:29:21,414 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 14:29:21,414 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 14:29:21,414 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助用户解决一个关于618大促的战略决策问题。作为电商公司的CEO，我得仔细思考如何利用有限的资源实现GMV 1亿元的目标。
+
+首先，我要分析市场情况。当前市场竞争激烈，主要竞争对手在价... | 监听器数量: 1
+2025-09-02 14:29:21,414 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 14:29:21,415 [ERROR] Core.Orchestrator: 解析 CEO 输出失败，非合法 JSON: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 39, in on_ceo_done
+    data = json.loads(result)
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2025-09-02 14:29:21,445 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:29:21,445 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 无法解析的目标
+2025-09-02 14:29:21,445 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:29:21,446 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:29:21,448 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:29:21,454 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 54, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:30:59,464 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:31:00,288 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 14:31:00,356 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 14:31:00,422 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 14:31:00,554 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 14:31:00,620 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 14:31:00,687 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 14:31:00,688 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 14:31:00,688 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:31:00,688 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:31:00,688 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 14:31:32,848 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 14:31:32,856 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 14:31:32,856 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 14:31:32,856 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 14:31:32,856 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮这位电商公司的CEO制定一个618大促的战略。首先，我得理解他的需求：目标是GMV达到1亿元，预算有500万，团队包括CMO、CFO和营销团队，平台选择抖音、小红书、天猫、京东。
+
+第... | 监听器数量: 1
+2025-09-02 14:31:32,856 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 14:31:32,856 [ERROR] Core.Orchestrator: 解析 CEO 输出失败，非合法 JSON: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 39, in on_ceo_done
+    data = json.loads(result)
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2025-09-02 14:31:32,857 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:31:32,857 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 无法解析的目标
+2025-09-02 14:31:32,858 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:31:32,858 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:31:32,861 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:31:32,866 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 54, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:33:09,332 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:33:10,163 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 14:33:10,229 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 14:33:10,297 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 14:33:10,432 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 14:33:10,498 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 14:33:10,564 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 14:33:10,565 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 14:33:10,565 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:33:10,565 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:33:10,565 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 14:33:53,713 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 14:33:53,722 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 14:33:53,722 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 14:33:53,722 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 14:33:53,722 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 嗯，我现在需要帮用户解决一个关于电商公司618大促的战略决策问题。首先，我得理解用户的具体需求是什么。用户是这家公司的CEO，要在竞争激烈的大环境下制定策略，目标是在618期间实现GMV达到1亿元，预... | 监听器数量: 1
+2025-09-02 14:33:53,722 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 14:33:53,727 [ERROR] Core.Orchestrator: 解析 CEO 输出失败，非合法 JSON: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 39, in on_ceo_done
+    data = json.loads(result)
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2025-09-02 14:33:53,728 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:33:53,728 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 无法解析的目标
+2025-09-02 14:33:53,728 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:33:53,729 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:33:53,731 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:33:53,737 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 54, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:41:54,452 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:41:55,349 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 14:41:55,416 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 14:41:55,484 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 14:41:55,619 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 14:41:55,687 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 14:41:55,754 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 14:41:55,755 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 14:41:55,755 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:41:55,755 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:41:55,755 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 14:42:34,720 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 14:42:34,728 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 14:42:34,728 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 14:42:34,729 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 14:42:34,729 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我需要帮助这位电商公司的CEO制定一个针对618大促的战略计划。首先，得先理解当前的任务、可用资源以及市场环境。
+
+**当前任务**是618期间达到GMV 1亿元的目标。这个目标挺有挑战性的，特别... | 监听器数量: 1
+2025-09-02 14:42:34,729 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 14:42:34,734 [ERROR] Core.Orchestrator: 解析 CEO 输出失败，非合法 JSON: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 46, in on_ceo_done
+    data = json.loads(result)
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2025-09-02 14:42:34,736 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:42:34,736 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 无法解析的目标
+2025-09-02 14:42:34,736 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:42:34,737 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:42:34,738 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:42:34,739 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 61, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:44:27,586 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:44:28,469 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 14:44:28,540 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 14:44:28,609 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 14:44:28,744 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 14:44:28,810 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 14:44:28,877 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 14:44:28,877 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 14:44:28,877 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:44:28,877 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:44:28,877 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 14:45:13,397 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 14:45:13,405 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 14:45:13,405 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 14:45:13,405 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 14:45:13,405 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮这位电商公司的CEO制定一个针对618大促的战略。首先，我得仔细理解他的需求。他提到的目标是GMV达到1亿元，预算有500万，团队包括CMO、CFO和营销团队，平台主要是抖音、小红书、... | 监听器数量: 1
+2025-09-02 14:45:13,405 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 14:45:13,406 [INFO] Core.Orchestrator: 解析 CEO 目标成功: 618期间GMV达1亿元
+2025-09-02 14:45:13,406 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '618期间GMV达1亿元'}
+2025-09-02 14:45:13,406 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 618期间GMV达1亿元
+2025-09-02 14:45:13,406 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '618期间GMV达1亿元'}
+2025-09-02 14:45:13,407 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:45:13,409 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:45:13,414 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 61, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:47:31,074 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 14:47:31,894 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 14:47:31,962 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 14:47:32,034 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 14:47:32,177 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 14:47:32,249 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 14:47:32,321 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 14:47:32,321 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 14:47:32,321 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:47:32,321 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 14:47:32,321 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 14:48:12,414 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 14:48:12,421 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 14:48:12,421 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 14:48:12,421 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 14:48:12,421 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮这位电商公司的CEO制定一个618大促的战略。首先，我得仔细看看他的需求是什么。他要在竞争激烈的情况下，通过618活动实现GMV达到1亿元的目标，并且预算有500万，团队包括CMO、C... | 监听器数量: 1
+2025-09-02 14:48:12,421 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 14:48:12,425 [ERROR] Core.Orchestrator: 解析 CEO 输出失败，非合法 JSON: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 46, in on_ceo_done
+    data = json.loads(result)
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2025-09-02 14:48:12,426 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:48:12,426 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 无法解析的目标
+2025-09-02 14:48:12,427 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '无法解析的目标'}
+2025-09-02 14:48:12,427 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:48:12,430 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 38, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 14:48:12,431 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 61, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 38, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 15:34:16,524 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 15:34:17,395 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 15:34:17,462 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 15:34:17,529 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 15:34:17,665 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 15:34:17,732 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 15:34:17,800 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 15:34:17,801 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 15:34:17,801 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:34:17,801 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:34:17,801 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 15:34:52,420 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:34:52,431 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 15:34:52,431 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 15:34:52,431 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 15:34:52,431 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 嗯，用户是电商公司的CEO，现在面临618大促的任务，目标是要达到1亿元的GMV，预算有500万，团队包括CMO、CFO和营销各负责人，平台主要是抖音、小红书、天猫、京东。我需要帮他制定一个战略，并分... | 监听器数量: 1
+2025-09-02 15:34:52,432 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 15:34:52,433 [INFO] Core.Orchestrator: 解析 CEO 目标成功: 618期间GMV达1亿
+2025-09-02 15:34:52,433 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '618期间GMV达1亿'}
+2025-09-02 15:34:52,433 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 618期间GMV达1亿
+2025-09-02 15:34:52,433 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '618期间GMV达1亿'}
+2025-09-02 15:34:52,434 [ERROR] Agent.CMO: Agent 执行失败: CMOAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 15:34:52,436 [ERROR] Agent.CMO: CMOAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 38, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 15:34:52,437 [ERROR] Core.Orchestrator: CMO Agent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 58, in on_ceo_done
+    cmo_result = self.agents["CMO"].run(cmo_input)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cmo.py", line 38, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"gmv"\'}.  Expected: [\'"gmv"\', \'ceo_goal\'] Received: [\'ceo_goal\']\nNote: if you intended {"gmv"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"gmv"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 15:41:26,859 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 15:41:27,734 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 15:41:27,802 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 15:41:27,872 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 15:41:28,009 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 15:41:28,076 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 15:41:28,143 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 15:41:28,143 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 15:41:28,143 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:41:28,143 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:41:28,143 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 15:41:52,213 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:41:52,220 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 15:41:52,220 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 15:41:52,220 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 15:41:52,221 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助用户解决一个关于618大促的战略决策问题。首先，我得仔细理解用户的需求。他是某电商公司的CEO，在竞争激烈的市场中要制定策略来冲击销量，目标是达到GMV 1亿元，预算有500万，团队... | 监听器数量: 1
+2025-09-02 15:41:52,221 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 15:41:52,226 [INFO] Core.Orchestrator: 解析 CEO 目标成功: 618期间GMV达1亿元
+2025-09-02 15:41:52,226 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '618期间GMV达1亿元'}
+2025-09-02 15:41:52,226 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 618期间GMV达1亿元
+2025-09-02 15:41:52,226 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '618期间GMV达1亿元'}
+2025-09-02 15:42:30,470 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:42:30,471 [INFO] Agent.CMO: Agent 执行成功: CMOAgent
+2025-09-02 15:42:30,471 [INFO] Agent.CMO: CMOAgent 执行成功
+2025-09-02 15:42:30,471 [INFO] Core.Orchestrator: CMO Agent 执行成功
+2025-09-02 15:42:30,471 [INFO] Core.EventBus: 发布事件 | 事件: CMO_DONE | 数据: 嗯，用户是电商的CMO，需要制定一个整合营销计划来实现618期间GMV达到1亿元的目标。首先，我得理解他的需求是什么，他可能是一个负责市场营销的高管，对吧？所以他需要的是一个全面、可执行的策略，而且要... | 监听器数量: 1
+2025-09-02 15:42:30,471 [INFO] Core.Orchestrator: 收到 CMO_DONE 事件，启动用户洞察流程
+2025-09-02 15:42:30,472 [WARNING] Core.Orchestrator: CMO 输出非 JSON 格式，使用默认任务: Expecting value: line 1 column 1 (char 0)
+2025-09-02 15:42:30,472 [INFO] Core.Orchestrator: 调用 UserInsight Agent，任务: 分析目标用户购买动机
+2025-09-02 15:42:30,472 [INFO] Agent.UserInsight: UserInsightAgent 开始执行任务: 分析目标用户购买动机
+2025-09-02 15:42:30,472 [INFO] Agent.UserInsight: 开始执行 Agent: UserInsightAgent, 输入: {'task': '分析目标用户购买动机'}
+2025-09-02 15:43:05,317 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:43:05,318 [INFO] Agent.UserInsight: Agent 执行成功: UserInsightAgent
+2025-09-02 15:43:05,318 [INFO] Agent.UserInsight: UserInsightAgent 成功生成用户洞察
+2025-09-02 15:43:05,318 [INFO] Core.Orchestrator: UserInsight Agent 执行成功
+2025-09-02 15:44:42,756 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 15:44:43,614 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 15:44:43,683 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 15:44:43,751 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 15:44:43,885 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 15:44:43,951 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 15:44:44,017 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 15:44:44,017 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 15:44:44,017 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:44:44,017 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:44:44,017 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 15:45:25,555 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:45:25,564 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 15:45:25,564 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 15:45:25,564 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 15:45:25,564 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助这位电商公司的CEO制定一个针对618大促的战略计划。首先，我得仔细理解用户的需求。他们的目标是在618期间达到1亿元的GMV，预算有500万，团队包括CMO、CFO和营销各负责人，... | 监听器数量: 1
+2025-09-02 15:45:25,564 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 15:45:25,567 [ERROR] Core.Orchestrator: 提取 CEO 目标时出错: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 44, in on_ceo_done
+    goal = data.get("strategic_goal", "未知目标")
+           ^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+2025-09-02 15:45:25,568 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '提取失败'}
+2025-09-02 15:45:25,568 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 提取失败
+2025-09-02 15:45:25,568 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '提取失败'}
+2025-09-02 15:45:57,031 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:45:57,032 [INFO] Agent.CMO: Agent 执行成功: CMOAgent
+2025-09-02 15:45:57,032 [INFO] Agent.CMO: CMOAgent 执行成功
+2025-09-02 15:45:57,032 [INFO] Core.Orchestrator: CMO Agent 执行成功
+2025-09-02 15:45:57,032 [INFO] Core.EventBus: 发布事件 | 事件: CMO_DONE | 数据: 好，我现在需要帮助用户解决这个问题。用户提供了一个情境，作为电商CMO，接到CEO的战略指令后，要制定一个整合营销计划，并分配任务给不同的Agent。看起来用户可能是一个刚接触整合营销的人，或者对如何... | 监听器数量: 1
+2025-09-02 15:45:57,032 [INFO] Core.Orchestrator: 收到 CMO_DONE 事件，启动用户洞察流程
+2025-09-02 15:45:57,032 [INFO] Core.Orchestrator: 从 CMO 结果中提取任务: 分析目标用户的购买动机和行为习惯
+2025-09-02 15:45:57,032 [INFO] Core.Orchestrator: 调用 UserInsight Agent，任务: 分析目标用户的购买动机和行为习惯
+2025-09-02 15:45:57,032 [INFO] Agent.UserInsight: UserInsightAgent 开始执行任务: 分析目标用户的购买动机和行为习惯
+2025-09-02 15:45:57,032 [INFO] Agent.UserInsight: 开始执行 Agent: UserInsightAgent, 输入: {'task': '分析目标用户的购买动机和行为习惯'}
+2025-09-02 15:46:35,729 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 15:46:36,556 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 15:46:36,624 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 15:46:36,691 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 15:46:36,825 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 15:46:36,891 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 15:46:36,958 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 15:46:36,958 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 8 个 Agent
+2025-09-02 15:46:36,959 [INFO] Core.Orchestrator: Orchestrator 启动，用户输入: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:46:36,959 [INFO] Agent.CEO: CEO 接收到任务: 618大促要冲销量，目标GMV 1亿元
+2025-09-02 15:46:36,959 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': '618大促要冲销量，目标GMV 1亿元', 'budget': 500}
+2025-09-02 15:47:07,652 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:47:07,661 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 15:47:07,661 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 15:47:07,661 [INFO] Core.Orchestrator: CEO Agent 执行完成，发布 CEO_DONE 事件
+2025-09-02 15:47:07,661 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我需要帮这位电商公司的CEO制定一个618大促的战略。首先，得分析一下当前的情况。市场竞争很激烈，用户注意力分散，预算有限，所以必须高效利用每一分钱。
+
+先看看市场情况吧。现在消费者喜欢短视频平台... | 监听器数量: 1
+2025-09-02 15:47:07,661 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，开始处理 CEO 结果
+2025-09-02 15:47:07,664 [INFO] Core.Orchestrator: 解析 CEO 目标成功: 618期间GMV达1亿元
+2025-09-02 15:47:07,664 [INFO] Core.Orchestrator: 调用 CMO Agent，输入: {'ceo_goal': '618期间GMV达1亿元'}
+2025-09-02 15:47:07,664 [INFO] Agent.CMO: CMOAgent 开始执行，目标: 618期间GMV达1亿元
+2025-09-02 15:47:07,664 [INFO] Agent.CMO: 开始执行 Agent: CMOAgent, 输入: {'ceo_goal': '618期间GMV达1亿元'}
+2025-09-02 15:47:44,825 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:47:44,826 [INFO] Agent.CMO: Agent 执行成功: CMOAgent
+2025-09-02 15:47:44,826 [INFO] Agent.CMO: CMOAgent 执行成功
+2025-09-02 15:47:44,826 [INFO] Core.Orchestrator: CMO Agent 执行成功
+2025-09-02 15:47:44,826 [INFO] Core.EventBus: 发布事件 | 事件: CMO_DONE | 数据: 嗯，今天我收到了用户的请求，需要作为电商CMO来制定一个整合营销计划。首先，我要理解用户的具体需求是什么。看起来用户希望在618期间实现GMV达到1亿元的目标，并且已经给出了可用的Agent和输出格式... | 监听器数量: 1
+2025-09-02 15:47:44,826 [INFO] Core.Orchestrator: 收到 CMO_DONE 事件，启动用户洞察流程
+2025-09-02 15:47:44,827 [INFO] Core.Orchestrator: 从 CMO 结果中提取任务: 分析618用户购买动机及行为偏好
+2025-09-02 15:47:44,827 [INFO] Core.Orchestrator: 调用 UserInsight Agent，任务: 分析618用户购买动机及行为偏好
+2025-09-02 15:47:44,827 [INFO] Agent.UserInsight: UserInsightAgent 开始执行任务: 分析618用户购买动机及行为偏好
+2025-09-02 15:47:44,827 [INFO] Agent.UserInsight: 开始执行 Agent: UserInsightAgent, 输入: {'task': '分析618用户购买动机及行为偏好'}
+2025-09-02 15:48:06,902 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 15:48:06,904 [INFO] Agent.UserInsight: Agent 执行成功: UserInsightAgent
+2025-09-02 15:48:06,904 [INFO] Agent.UserInsight: UserInsightAgent 成功生成用户洞察
+2025-09-02 15:48:06,904 [INFO] Core.Orchestrator: UserInsight Agent 执行成功
+2025-09-02 18:01:59,590 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 18:02:00,525 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:02:00,593 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:02:00,667 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:02:00,741 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:02:00,889 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:02:00,965 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:02:01,041 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:02:01,108 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:02:01,175 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:02:01,243 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:02:01,311 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:02:01,378 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:02:01,447 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:02:01,447 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-02 18:02:01,447 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-02 18:02:01,580 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:02:01,647 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:02:01,715 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:02:01,782 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:02:01,917 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:02:01,986 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:02:02,053 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:02:02,119 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:02:02,187 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:02:02,255 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:02:02,321 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:02:02,390 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:02:02,459 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:02:02,459 [INFO] Core.Orchestrator: MarketingOrchestrator 初始化完成，共加载 15 个 Agent
+2025-09-02 18:02:02,459 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-02 18:02:02,459 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-02 18:02:02,460 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-02 18:02:42,278 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:02:42,286 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 18:02:42,286 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 18:02:42,286 [INFO] Core.Orchestrator: CEO 生成战略完成
+2025-09-02 18:02:42,286 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助用户解决一个关于618大促的战略制定问题。首先，我要理解用户的请求是什么。用户是电商公司的CEO，要在竞争激烈的市场中做出关键决策，目标是在618期间实现GMV达到1亿元。预算有50... | 监听器数量: 1
+2025-09-02 18:02:42,286 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-02 18:02:42,287 [ERROR] Core.Orchestrator: 解析 CEO 输出失败: 'NoneType' object has no attribute 'get'
+2025-09-02 18:02:42,287 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 无法解析的目标
+2025-09-02 18:02:42,287 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '无法解析的目标', 'ceo_analysis': ''}
+2025-09-02 18:02:42,288 [ERROR] Agent.Planner: Agent 执行失败: PlannerAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 18:02:42,327 [ERROR] Agent.Planner: PlannerAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\planner_agent.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 18:02:42,331 [ERROR] Core.Orchestrator: PlannerAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 128, in on_ceo_done
+    plan_result = self.agents["Planner"].run(planner_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\planner_agent.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 18:23:11,057 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 18:23:11,878 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:23:11,945 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:23:12,013 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:23:12,087 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:23:12,222 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:23:12,290 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:23:12,358 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:23:12,425 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:23:12,491 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:23:12,559 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:23:12,626 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:23:12,693 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:23:12,762 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:23:12,762 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-02 18:23:12,762 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-02 18:23:12,762 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-02 18:23:12,762 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-02 18:23:12,762 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-02 18:23:51,377 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:23:51,384 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 18:23:51,384 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 18:23:51,385 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 嗯，用户是某电商公司的CEO，现在面临一个关键决策，要在618大促期间冲刺销量，目标GMV达到1亿元。他们有预算500万，团队包括CMO、CFO和营销各Agents，平台主要有抖音、小红书、天猫、京东。
+
+首先，我得分析一下市场情况。618是购物节，竞争肯定很激烈，很多品牌都会加大促销力度，消费者注意力分散。所以我们要找到自己的优势点，比如产品有没有独特卖点，或者价格是否更有竞争力。
+
+然后看看竞品的情况。主要竞争对手可能在活动策划上有丰富的经验，优惠力度也很大。我们需要了解他们的策略，避免正面冲突，而是寻找差异化的机会。比如说，如果对手主攻低价，我们可以强调品质或服务；如果他们在社交媒体上投入多，我们可以在内容创意上下功夫。
+
+接下来是内部能力评估。我们的团队结构如何？CMO负责整体营销策略，CFO管理财务，而各个营销Agent则分布在不同的平台上。是否有足够的资源来支持多个渠道的推广？预算是500万，分配到四个平台会不会太分散了？是不是应该重点放在转化率高的平台上？
+
+战略目标已经明确，就是GMV 1亿。那怎么拆解这个目标呢？需要考虑每个平台的贡献度，以及各阶段的任务安排。例如，在预热期，可以通过短视频种草吸引流量；在预售期，利用限时折扣刺激下单；大促当天再通过直播带货提升销售额。
+
+任务分配方面，CMO要牵头制定整合营销计划，确保跨平台协同。CFO需要严格控制预算，同时处理可能出现的资金问题。运营团队要优化供应链，保证库存充足，并及时补货。数据分析师实时监控销售数据，根据反馈调整策略。
+
+风险方面，库存不足可能导致订单无法按时发货，影响用户体验。应对措施应该是提前备货，并且动态监控库存。资金链断裂也是个潜在风险，尤其是高退款率的情况下， CFO需要加强现金流管理和风险预警机制。
+
+还有市场竞争加剧的风险，这时候就需要灵活调整策略，保持创新，避免被竞争对手压制。另外，线上支付系统的稳定性也很重要，万一出现故障会影响交易，必须做好技术保障和应急预案。
+
+最后，整个过程中数据驱动很重要，实时数据分析可以帮助快速响应市场变化，确保活动顺利进行。
+</think>
+
+```json
+{
+  "ceo_analysis": "当前市场处于618大促的高峰期，竞争异常激烈。主要竞争对手已开始布局大规模促销活动，消费者对价格敏感性较高。公司目前拥有一定的品牌知名度和稳定的客户群体，但在流量获取和精准营销方面仍需加强。",
+  "strategic_goal": "618期间实现GMV 1亿元",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成详细方案，覆盖抖音、小红书、天猫、京东等多平台",
+      "expected_output": "完整的整合营销方案"
+    },
+    {
+      "task": "预算分配与财务管理",
+      "assigned_to": "CFO",
+      "instruction": "合理分配500万元预算至各平台及活动，确保资金高效使用",
+      "expected_output": "详细的预算分配表"
+    },
+    {
+      "task": "库存准备与供应链优化",
+      "assigned_to": "运营团队",
+      "instruction": "确保库存充足，优化物流配送流程",
+      "expected_output": "库存清单与物流方案"
+    },
+    {
+      "task": "实时数据分析与调整",
+      "assigned_to": "数据分析师",
+      "instruction": "每日提供销售数据报告，指导营销策略调整",
+      "expected_output": "每日销售数据分析报告"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足导致订单积压",
+      "mitigation_strategy": "提前备货并与供应商建立应急补货机制"
+    },
+    {
+      "risk": "资金链紧张",
+      "mitigation_strategy": "加强现金流预测与管控，预留应急资金"
+    },
+    {
+      "risk": "市场竞争过于激烈导致ROI下降",
+      "mitigation_strategy": "聚焦核心产品，突出差异化竞争优势"
+    },
+    {
+      "risk": "线上支付系统崩溃",
+      "mitigation_strategy": "测试并优化支付系统，确保高峰时段稳定运行"
+    }
+  ]
+}
+```
+2025-09-02 18:23:51,386 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 嗯，用户是某电商公司的CEO，现在面临一个关键决策，要在618大促期间冲刺销量，目标GMV达到1亿元。他们有预算500万，团队包括CMO、CFO和营销各Agents，平台主要有抖音、小红书、天猫、京东... | 监听器数量: 1
+2025-09-02 18:23:51,386 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-02 18:23:51,390 [INFO] Core.Orchestrator: 解析 CEO 战略: 618期间实现GMV 1亿元
+2025-09-02 18:23:51,390 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 618期间实现GMV 1亿元
+2025-09-02 18:23:51,390 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '618期间实现GMV 1亿元', 'ceo_analysis': '当前市场处于618大促的高峰期，竞争异常激烈。主要竞争对手已开始布局大规模促销活动，消费者对价格敏感性较高。公司目前拥有一定的品牌知名度和稳定的客户群体，但在流量获取和精准营销方面仍需加强。'}
+2025-09-02 18:23:51,391 [ERROR] Agent.Planner: Agent 执行失败: PlannerAgent, 错误: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 18:23:51,393 [ERROR] Agent.Planner: PlannerAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\planner_agent.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 18:23:51,396 [ERROR] Core.Orchestrator: PlannerAgent 执行失败: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 101, in on_ceo_done
+    plan_result = self.agents["Planner"].run(planner_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\planner_agent.py", line 37, in run
+    result = self.execute(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\base_agent.py", line 48, in execute
+    result = chain.invoke(input_data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3080, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 216, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1953, in _call_with_config
+    context.run(
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 189, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\install\anaconda3\Lib\site-packages\langchain_core\prompts\base.py", line 183, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'\\n  "execution_plan"\'}.  Expected: [\'\\n  "execution_plan"\', \'ceo_analysis\', \'ceo_goal\'] Received: [\'ceo_goal\', \'ceo_analysis\']\nNote: if you intended {\n  "execution_plan"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{\n  "execution_plan"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+2025-09-02 18:25:23,671 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 18:25:24,573 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:25:24,640 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:25:24,707 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:25:24,773 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:25:24,908 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:25:24,976 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:25:25,044 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:25:25,111 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:25:25,178 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:25:25,245 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:25:25,312 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:25:25,378 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:25:25,445 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:25:25,445 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-02 18:25:25,445 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-02 18:25:25,446 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-02 18:25:25,446 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-02 18:25:25,446 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-02 18:26:07,268 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:26:07,276 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 18:26:07,276 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 18:26:07,276 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 好，我现在需要帮助用户解决一个关于618大促的战略制定问题。首先，我得仔细理解用户的请求和提供的信息。
+
+用户是某电商公司的CEO，要在竞争激烈的市场中做出关键决策。任务是在618期间实现GMV达到1亿元的目标，并且预算为500万元，团队包括CMO、CFO以及营销各Agent，平台有抖音、小红书、天猫、京东。
+
+首先，我要进行市场分析。当前市场情况是什么样的呢？618作为大型促销活动，市场竞争非常激烈，各大电商平台都会投入大量资源吸引消费者。竞品方面，主要竞争对手可能已经在这些平台上建立了稳固的阵地，他们可能会通过价格战、优惠券发放、KOL合作等方式来争夺市场份额。同时，消费者的购买行为已经从单纯的价格敏感转向了品牌和服务质量，所以除了低价之外，还需要注重品牌形象和用户体验。
+
+接下来，内部能力评估也很重要。公司目前是否有足够的库存支持销售目标？如果库存不足，可能导致订单无法及时处理，影响客户满意度。另外，供应链是否稳定可靠？能否在短时间内快速补货也是关键因素之一。此外，公司在多平台运营的经验如何？是否能够高效地协调不同平台的推广策略，避免资源浪费？
+
+然后，战略目标明确：618期间GMV达到1亿元。这需要各个部门紧密配合，确保每个环节都能顺利推进。
+
+任务分配方面，首先要由CMO负责制定整合营销计划。这个计划需要涵盖多个平台，比如抖音、小红书这样的社交平台可以用于内容营销，而天猫、京东则更适合直接销售转化。3天内完成方案，这样后续才有时间执行和调整。预期输出是一个详细的IMC方案，包括广告投放、KOL合作等具体措施。
+
+其次， CFO需要优化财务规划。考虑到预算有限，必须合理分配资金到各个渠道，确保每一笔支出都有效果。同时，建立灵活的资金调配机制，以便根据实际情况进行调整，比如某个渠道效果特别好，可以追加投资；反之，则减少不必要的开支。
+
+最后，营销团队的任务是执行具体的活动策划和数据监控。预热期可以通过短视频和直播等形式提升产品曝光度，正式活动中实时监测各项指标，如点击率、转化率等，及时优化策略。售后保障也不能忽视，良好的售后服务能提高客户满意度，促进复购。
+
+风险评估部分，最大的风险可能是库存管理和市场需求预测不准确。为此，建议提前备货并与供应商保持沟通，确保能够迅速补充热销商品。其次是流量获取成本过高，尤其是在竞价排名激烈的环境下，可能需要增加预算或寻找更高效的推广方式。还有可能出现活动效果不及预期的情况，因此要有应急预案，随时准备调整策略，比如加大优惠力度或者加强社交媒体互动。
+
+总的来说，这次618大促需要全面考虑内外部因素，科学分配资源，严格控制风险，才能实现既定的GMV目标。
+</think>
+
+```json
+{
+  "ceo_analysis": "当前市场环境竞争激烈，618大促是全年销售额的关键节点。竞品公司已提前布局，通过降价、赠品等方式抢占市场份额。公司内部需充分利用现有资源，包括预算500万元及团队成员的能力，在抖音、小红书、天猫、京东等多平台协同作战。",
+  "strategic_goal": "618期间GMV达1亿元",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成跨平台整合营销方案，覆盖抖音、小红书、天猫、京东等平台，重点突出产品卖点和优惠信息。",
+      "expected_output": "详细整合营销方案"
+    },
+    {
+      "task": "优化财务规划",
+      "assigned_to": "CFO",
+      "instruction": "确保预算500万元的有效使用，优先支持高回报率的营销活动，同时预留应急资金。",
+      "expected_output": "财务规划报告"
+    },
+    {
+      "task": "执行活动策划与数据监控",
+      "assigned_to": "营销团队",
+      "instruction": "在预热期内发布吸引眼球的内容，正式活动期间实时监控销售数据并动态调整策略，确保最大化转化率。",
+      "expected_output": "活动执行报告"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足导致订单积压",
+      "mitigation_strategy": "提前备货并与供应商建立快速响应机制，确保热门产品的库存充足。"
+    },
+    {
+      "risk": "流量获取成本超出预算",
+      "mitigation_strategy": "优化广告投放策略，选择性价比高的渠道和时段，同时利用社交媒体裂变传播降低获客成本。"
+    },
+    {
+      "risk": "活动效果未达预期",
+      "mitigation_strategy": "建立应急预案，根据实时数据分析
+2025-09-02 18:26:07,277 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助用户解决一个关于618大促的战略制定问题。首先，我得仔细理解用户的请求和提供的信息。
+
+用户是某电商公司的CEO，要在竞争激烈的市场中做出关键决策。任务是在618期间实现GMV达到1... | 监听器数量: 1
+2025-09-02 18:26:07,277 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-02 18:26:07,281 [ERROR] Core.Orchestrator: 解析 CEO 输出失败: 'NoneType' object has no attribute 'get'
+2025-09-02 18:26:07,281 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 无法解析的目标
+2025-09-02 18:26:07,281 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '无法解析的目标', 'ceo_analysis': ''}
+2025-09-02 18:26:23,300 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:26:23,301 [INFO] Agent.Planner: Agent 执行成功: PlannerAgent
+2025-09-02 18:26:23,301 [INFO] Agent.Planner: PlannerAgent 成功生成执行计划
+2025-09-02 18:26:23,301 [INFO] Core.Orchestrator: PlannerAgent 成功生成执行计划
+2025-09-02 18:26:23,301 [INFO] Core.EventBus: 发布事件 | 事件: PLAN_DONE | 数据: 好，我现在需要帮助用户解决一个关于战略执行规划的问题。首先，用户提供了一个JSON结构，里面有一个“无法解析的目标”作为战略目标，这让我有点困惑，因为没有具体的内容很难进行有效的拆解和规划。
+
+我应该... | 监听器数量: 1
+2025-09-02 18:26:23,301 [INFO] Core.Orchestrator: 收到 PLAN_DONE 事件，启动 TaskDispatcher
+2025-09-02 18:26:23,301 [WARNING] Core.Orchestrator: 执行计划为空
+2025-09-02 18:31:05,479 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 18:31:06,312 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:31:06,381 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:31:06,449 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:31:06,515 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:31:06,650 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:31:06,717 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:31:06,784 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:31:06,852 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:31:06,919 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:31:06,986 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:31:07,053 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:31:07,118 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:31:07,185 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:31:07,185 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-02 18:31:07,185 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-02 18:31:07,186 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-02 18:31:07,186 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-02 18:31:07,186 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-02 18:31:41,051 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:31:41,060 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 18:31:41,060 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 18:31:41,060 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 好，我需要帮这位电商公司的CEO制定一个策略，目标是在618大促期间实现GMV达到1亿元。首先，我要分析一下市场情况。现在市场竞争很激烈，尤其是像天猫、京东这样的平台流量很大，而且用户习惯于在这些平台上购物，所以必须得重视这些主流电商平台。
+
+然后看看竞争对手的情况，他们的促销活动通常会包括价格折扣、限时抢购还有赠品之类的，这些都是吸引消费者的重要手段。所以我们也要设计类似的促销活动，但还要有创新点，比如直播带货或者短视频推广，这样可以在抖音和小红书上吸引更多年轻用户。
+
+接下来是内部的能力评估。公司目前的预算有500万，团队里有CMO、CFO和营销团队，资源还是挺充足的。不过可能在供应链管理和多渠道协同方面还需要加强，特别是如何高效地协调各个平台的运营，避免出现库存积压或缺货的问题。
+
+战略目标当然是要在618期间达成1亿元的GMV。为了实现这个目标，我得列出几个具体的任务：
+
+首先是整合营销计划，由CMO负责，在三天内完成，确保线上线下联动，提升品牌曝光度。然后是优化产品结构， CFO来主导，梳理高利润和滞销的产品，调整定价策略，提高整体利润率。
+
+接着是社交媒体营销，交给营销团队，利用抖音和小红书进行种草和直播带货，增加用户的互动和购买欲望。同时，线上店铺的运营也很重要，要优化页面布局，设置满减优惠券，提升转化率。
+
+数据监控也是关键部分，实时跟踪销售和库存情况，及时调整策略，确保活动顺利进行。
+
+风险方面，可能会遇到库存不足的问题，这时候提前备货就是必要的了；另外物流压力大，可以考虑第三方合作；还有市场竞争激烈，需要不断创新才能保持优势。
+
+总的来说，通过全面的资源整合和精准的执行，相信能够在这次618活动中突破GMV的目标。
+</think>
+
+```json
+{
+  "ceo_analysis": "当前市场竞争激烈，主要电商平台如天猫、京东等流量巨大，且用户消费习惯趋于成熟。竞品在618期间通常采用价格战、限时折扣等方式争夺市场份额。公司拥有较强的资源整合能力和跨平台运营经验，但在供应链管理及多平台协同方面仍需进一步优化。",
+  "strategic_goal": "618期间GMV达1亿",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成",
+      "expected_output": "IMC方案"
+    },
+    {
+      "task": "优化产品结构",
+      "assigned_to": "CFO",
+      "instruction": "2天内完成",
+      "expected_output": "产品清单"
+    },
+    {
+      "task": "启动社交媒体营销",
+      "assigned_to": "营销团队",
+      "instruction": "立即开始",
+      "expected_output": "短视频内容"
+    },
+    {
+      "task": "优化线上店铺",
+      "assigned_to": "运营团队",
+      "instruction": "2天内完成",
+      "expected_output": "店铺首页"
+    },
+    {
+      "task": "建立数据监控机制",
+      "assigned_to": "数据分析团队",
+      "instruction": "持续进行",
+      "expected_output": "每日报告"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足",
+      "mitigation_strategy": "提前备货"
+    },
+    {
+      "risk": "物流延迟",
+      "mitigation_strategy": "与物流公司签订优先服务协议"
+    },
+    {
+      "risk": "市场竞争加剧",
+      "mitigation_strategy": "加大差异化营销力度"
+    }
+  ]
+}
+```
+2025-09-02 18:31:41,061 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我需要帮这位电商公司的CEO制定一个策略，目标是在618大促期间实现GMV达到1亿元。首先，我要分析一下市场情况。现在市场竞争很激烈，尤其是像天猫、京东这样的平台流量很大，而且用户习惯于在这些平台... | 监听器数量: 1
+2025-09-02 18:31:41,062 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-02 18:31:41,062 [INFO] Core.Orchestrator: 解析 CEO 战略: 618期间GMV达1亿
+2025-09-02 18:31:41,062 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 618期间GMV达1亿
+2025-09-02 18:31:41,062 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '618期间GMV达1亿', 'ceo_analysis': '当前市场竞争激烈，主要电商平台如天猫、京东等流量巨大，且用户消费习惯趋于成熟。竞品在618期间通常采用价格战、限时折扣等方式争夺市场份额。公司拥有较强的资源整合能力和跨平台运营经验，但在供应链管理及多平台协同方面仍需进一步优化。'}
+2025-09-02 18:32:25,349 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:32:25,351 [INFO] Agent.Planner: Agent 执行成功: PlannerAgent
+2025-09-02 18:32:25,352 [INFO] Agent.Planner: PlannerAgent 成功生成执行计划
+2025-09-02 18:32:25,352 [INFO] Core.Orchestrator: PlannerAgent 成功生成执行计划
+2025-09-02 18:32:25,352 [INFO] Core.EventBus: 发布事件 | 事件: PLAN_DONE | 数据: 嗯，我现在需要帮助CEO实现618期间达到GMV 1亿元的目标。首先，我得理解整个战略目标和现有的资源情况。市场竞争很激烈，主要竞争对手像天猫、京东这样的大平台流量很大，而且用户已经养成了成熟的消费习... | 监听器数量: 1
+2025-09-02 18:32:25,352 [INFO] Core.Orchestrator: 收到 PLAN_DONE 事件，启动 TaskDispatcher
+2025-09-02 18:32:25,353 [ERROR] Core.Orchestrator: 任务分发失败: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 114, in on_plan_done
+    initiatives = plan_data.get("execution_plan", [])
+                  ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+2025-09-02 18:33:36,180 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 18:33:37,001 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:33:37,068 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:33:37,135 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:33:37,202 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:33:37,336 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:33:37,402 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:33:37,469 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:33:37,537 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:33:37,603 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:33:37,668 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:33:37,737 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:33:37,803 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:33:37,870 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:33:37,870 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-02 18:33:37,870 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-02 18:33:37,870 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-02 18:33:37,870 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-02 18:33:37,870 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-02 18:34:17,934 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:34:17,947 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 18:34:17,947 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 18:34:17,947 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 好，我现在需要帮助这位电商公司的CEO制定一个针对618大促的战略计划。首先，我得仔细阅读用户提供的信息，了解他们的需求和情况。
+
+当前任务是618期间要达到GMV 1亿元的目标，预算有500万元，团队包括CMO、CFO和营销各个部门的人，平台则是在抖音、小红书、天猫、京东这些主要平台上进行推广。
+
+首先，作为CEO，我应该先做市场分析。现在市场竞争非常激烈，尤其是像京东和天猫这样的电商平台，他们肯定会投入大量资源来吸引消费者。而新兴的社交电商平台比如抖音和小红书，用户增长很快，可能是一个很好的突破口。同时，我们的内部数据分析能力和供应链管理是否足够高效也很重要，因为如果数据处理慢或者库存管理不好，会影响销售表现。
+
+接下来，战略目标已经明确，就是618期间实现GMV 1亿元。那么，如何分解这个目标呢？我觉得可以从流量获取、转化率提升以及复购率三个方面入手。毕竟，没有足够的流量就无法达成高销售额；有了流量但转化不高也不行；最后，老客户的重复购买也能带来稳定的收入来源。
+
+然后，具体任务方面，首先要由CMO负责制定整合营销计划，要在三天内完成，这样后续的工作才有方向。其次， CFO需要评估财务状况，确保有足够的资金支持，并且合理分配预算到不同的渠道上。接着，运营团队要优化产品页面，提高转化率，这可能涉及到用户体验的设计调整。另外，在直播带货方面，特别是抖音这种短视频平台，可以考虑邀请一些网红主播合作，增加曝光度。还有，促销活动设计也是关键，限时折扣、满减优惠等能有效刺激消费。客户服务也不能忽视，特别是在大促期间订单量激增的情况下，必须保证客服能够及时响应，避免差评影响品牌声誉。
+
+风险方面，有几个需要注意的地方。首先是库存不足的问题，尤其是在大促期间，可能会出现热销商品断货的情况，所以提前备货是必要的。其次是ROI不达标的风险，不同平台的广告投放效果可能不一样，因此需要实时监控数据，灵活调整策略。第三，物流延迟也是一个潜在问题，可以通过与多家物流公司合作来分散风险，确保配送顺畅。此外，活动执行中的意外情况也需要有一个应急预案，防止突发事件影响整体进度。
+
+总的来说，整个战略需要团队紧密配合，每个环节都要细致规划，才能在竞争激烈的618大促中脱颖而出，顺利达成GMV 1亿元的目标。
+</think>
+
+```json
+{
+  "ceo_analysis": "当前市场环境下，618大促竞争异常激烈，竞争对手在各大电商平台纷纷加大投入。通过分析，我们发现抖音和小红书的用户增长迅速，潜力巨大。公司目前具备较强的数据分析能力和供应链管理能力，但在精准营销和内容创意方面仍有提升空间。",
+  "strategic_goal": "618期间GMV达1亿元",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成",
+      "expected_output": "IMC方案"
+    },
+    {
+      "task": "评估财务可行性",
+      "assigned_to": "CFO",
+      "instruction": "2天内完成预算分配方案",
+      "expected_output": "预算分配表"
+    },
+    {
+      "task": "优化产品展示页",
+      "assigned_to": "运营团队",
+      "instruction": "7天内完成改版上线",
+      "expected_output": "优化后的店铺首页及详情页"
+    },
+    {
+      "task": "启动抖音直播带货",
+      "assigned_to": "抖音运营团队",
+      "instruction": "每天至少一场直播，重点推广爆款产品",
+      "expected_output": "每日直播报告及销售数据"
+    },
+    {
+      "task": "设计促销活动",
+      "assigned_to": "营销团队",
+      "instruction": "设计限时折扣、满减等活动，提升用户购买欲望",
+      "expected_output": "促销活动方案及实施计划"
+    },
+    {
+      "task": "加强客户服务",
+      "assigned_to": "客服团队",
+      "instruction": "培训客服人员，确保快速响应客户需求",
+      "expected_output": "客户满意度提升至95%以上"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足",
+      "mitigation_strategy": "提前备货，建立安全库存预警机制"
+    },
+    {
+      "risk": "ROI不达标",
+      "mitigation_strategy": "实时监控各渠道ROI，及时调整投放策略"
+    },
+    {
+      "risk": "物流延迟",
+      "mitigation_strategy": "与多家物流公司合作，确保运力充足"
+    },
+    {
+      "risk": "活动执行偏差",
+      "mitigation
+2025-09-02 18:34:17,952 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助这位电商公司的CEO制定一个针对618大促的战略计划。首先，我得仔细阅读用户提供的信息，了解他们的需求和情况。
+
+当前任务是618期间要达到GMV 1亿元的目标，预算有500万元，团... | 监听器数量: 1
+2025-09-02 18:34:17,952 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-02 18:34:17,957 [ERROR] Core.Orchestrator: 解析 CEO 输出失败: 'NoneType' object has no attribute 'get'
+2025-09-02 18:34:17,957 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 无法解析的目标
+2025-09-02 18:34:17,957 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '无法解析的目标', 'ceo_analysis': ''}
+2025-09-02 18:34:39,989 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-02 18:34:40,820 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-02 18:34:40,887 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-02 18:34:40,954 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-02 18:34:41,020 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-02 18:34:41,155 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-02 18:34:41,223 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-02 18:34:41,293 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-02 18:34:41,360 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-02 18:34:41,427 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-02 18:34:41,493 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-02 18:34:41,559 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-02 18:34:41,626 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-02 18:34:41,694 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-02 18:34:41,694 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-02 18:34:41,695 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-02 18:34:41,695 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-02 18:34:41,695 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-02 18:34:41,695 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-02 18:35:23,376 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:35:23,386 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-02 18:35:23,386 [INFO] Agent.CEO: CEO 决策完成
+2025-09-02 18:35:23,386 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 嗯，用户是电商公司的CEO，需要在618大促期间冲销量，目标GMV达到1亿元。预算有500万，团队包括CMO、CFO和营销各小组，平台主要是抖音、小红书、天猫和京东。首先，我得分析一下当前的情况。
+
+市场方面，618是个巨大的机会，但竞争也很激烈。消费者可能已经对促销疲劳了，所以如何脱颖而出很重要。竞品的话，他们可能会在价格上做文章，或者通过短视频种草来吸引流量。我们内部的能力怎么样呢？我们的产品是否足够吸引人？供应链是不是稳定？这些都是要考虑的因素。
+
+接下来，战略目标就是明确的：618期间GMV达1亿。为了实现这个目标，我需要分解成几个具体的任务。首先是制定整合营销计划，由CMO负责，要在三天内完成。然后是优化供应链管理，确保库存充足，避免断货或积压，这交给CFO处理。接着是短视频推广，利用抖音和小红书这样的平台进行精准投放，提升品牌曝光度。直播带货也是个好方法，可以邀请网红主播合作，增加销售转化率。最后，优惠活动设计要吸引顾客下单，比如满减、赠品这些常见的策略。
+
+风险方面，库存不足是个大问题，必须提前备货，并且实时监控销售情况，及时补货。另一个风险是市场竞争激烈，这时候差异化的产品和服务就显得尤为重要，不能和其他品牌雷同。还有可能出现物流延迟，影响用户体验，所以选择可靠的物流公司并做好应急预案很必要。另外，ROI不达标也是一个潜在的风险，因此每项支出都要精打细算，确保投入产出比合理。
+
+总的来说，每个任务都需要具体的人负责，并设定明确的时间节点和预期成果。同时，风险评估部分也要有相应的应对措施，确保整个战略能够顺利实施，最终达成GMV的目标。
+</think>
+
+```json
+{
+  "ceo_analysis": "当前市场环境下，618大促作为年度重要购物节之一，市场需求旺盛，竞争激烈。竞争对手可能会加大促销力度，推出更具吸引力的价格和优惠活动。公司内部具备一定的资源整合能力和跨平台运营经验，但在库存管理和精准营销方面仍需加强。",
+  "strategic_goal": "618期间GMV达1亿",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成详细方案，覆盖抖音、小红书、天猫、京东等多平台，结合短视频种草、直播带货等形式，突出品牌形象和产品优势。",
+      "expected_output": "整合营销计划书"
+    },
+    {
+      "task": "优化供应链管理",
+      "assigned_to": "CFO",
+      "instruction": "确保库存充足，特别是爆款商品，同时控制成本，提高周转效率。",
+      "expected_output": "供应链优化报告"
+    },
+    {
+      "task": "开展短视频推广",
+      "assigned_to": "抖音&小红书营销团队",
+      "instruction": "制作高质量短视频内容，突出产品卖点，配合KOL种草，吸引更多潜在客户。",
+      "expected_output": "短视频播放量及转化数据"
+    },
+    {
+      "task": "启动直播带货活动",
+      "assigned_to": "天猫&京东营销团队",
+      "instruction": "安排高频次直播，邀请头部/腰部主播合作，提升销售额。",
+      "expected_output": "直播销售额统计"
+    },
+    {
+      "task": "设计限时优惠活动",
+      "assigned_to": "营销策划团队",
+      "instruction": "设置满减、赠品、秒杀等活动形式，刺激用户下单。",
+      "expected_output": "优惠活动效果数据分析"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足导致订单无法按时发货",
+      "mitigation_strategy": "提前备货，建立应急储备机制，实时监控库存动态"
+    },
+    {
+      "risk": "市场竞争过于激烈导致利润下降",
+      "mitigation_strategy": "注重差异化定价策略，强化品牌溢价能力"
+    },
+    {
+      "risk": "物流高峰期导致配送延迟",
+      "mitigation_strategy": "与优质物流公司合作，预留备用物流渠道"
+    },
+    {
+      "risk": "营销 ROI 不达预期",
+      "mitigation_strategy": "精细化投放，根据数据反馈实时调整策略"
+    }
+  ]
+}
+```
+2025-09-02 18:35:23,389 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 嗯，用户是电商公司的CEO，需要在618大促期间冲销量，目标GMV达到1亿元。预算有500万，团队包括CMO、CFO和营销各小组，平台主要是抖音、小红书、天猫和京东。首先，我得分析一下当前的情况。
+
+... | 监听器数量: 1
+2025-09-02 18:35:23,389 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-02 18:35:23,392 [INFO] Core.Orchestrator: 解析 CEO 战略: 618期间GMV达1亿
+2025-09-02 18:35:23,392 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 618期间GMV达1亿
+2025-09-02 18:35:23,392 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '618期间GMV达1亿', 'ceo_analysis': '当前市场环境下，618大促作为年度重要购物节之一，市场需求旺盛，竞争激烈。竞争对手可能会加大促销力度，推出更具吸引力的价格和优惠活动。公司内部具备一定的资源整合能力和跨平台运营经验，但在库存管理和精准营销方面仍需加强。'}
+2025-09-02 18:36:09,828 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-02 18:36:09,829 [INFO] Agent.Planner: Agent 执行成功: PlannerAgent
+2025-09-02 18:36:09,829 [INFO] Agent.Planner: PlannerAgent 成功生成执行计划
+2025-09-02 18:36:09,829 [INFO] Core.Orchestrator: PlannerAgent 成功生成执行计划
+2025-09-02 18:36:09,829 [INFO] Core.EventBus: 发布事件 | 事件: PLAN_DONE | 数据: 嗯，我现在需要帮CEO把618期间达到GMV 1亿元的战略目标拆解成具体的可执行任务，并协调各个Agent完成。首先，我得理解整个战略目标是什么，以及当前的市场环境和公司的状况。
+
+CEO提到市场竞争... | 监听器数量: 1
+2025-09-02 18:36:09,829 [INFO] Core.Orchestrator: 收到 PLAN_DONE 事件，启动 TaskDispatcher, plan_json: 嗯，我现在需要帮CEO把618期间达到GMV 1亿元的战略目标拆解成具体的可执行任务，并协调各个Agent完成。首先，我得理解整个战略目标是什么，以及当前的市场环境和公司的状况。
+
+CEO提到市场竞争激烈，竞争对手会加大促销力度，所以我们的策略必须要有足够的吸引力。同时，公司在资源整合同跨平台运营上有能力，但库存管理和精准营销还需要加强。这意味着我们需要特别关注这两方面的问题。
+
+接下来，我要考虑如何分解这个战略目标。通常，这样的目标可以分为几个主要部分：预算制定、用户分析、内容创作、广告优化、库存管理、客户服务、数据分析等。每个部分都需要有明确的任务、负责人、指令和依赖关系。
+
+首先是制定营销预算，这是所有活动的基础。没有预算，其他事情都无从谈起。所以任务ID为1，由首席财务官负责，制定一个详细的预算分配方案，包括各渠道的预算占比。这是一个P0优先级的任务，因为它是后续所有工作的基础。
+
+然后是分析用户购买动机，这很重要，因为只有了解了用户的痛点和需求，才能更有针对性地进行营销。任务ID为2，由用户洞察官负责，通过问卷调查和行为数据分析，找出高转化用户的特征。这也是P0任务，因为它会影响后续的内容创作和广告投放。
+
+接下来是生成爆款短视频脚本，任务ID为3，由内容创作官负责，根据之前的用户洞察结果设计三个15秒的视频脚本。这里需要注意的是，它依赖于任务2的结果，所以在时间安排上要确保先完成任务2再开始任务3。这个任务属于P1优先级，虽然重要，但稍微低于前两项。
+
+同样，优化广告投放策略也是关键，任务ID为4，由广告优化官负责，根据用户画像调整抖音和快手上的一些投放参数，并进行A/B测试来评估效果。这也依赖于任务2的结果，同样是P1优先级。
+
+除此之外，我还想到需要增加一些任务，比如优化库存管理和客户服务体系。库存管理直接影响到能否满足订单量，尤其是在大促期间，可能会出现爆单的情况，所以任务ID为5，由供应链经理负责，建立动态补货机制并预留应急库存。而客户服务体系则直接影响用户体验，特别是在高流量时期，任务ID为6，由客服主管负责，确保服务响应及时。
+
+最后，实时数据分析和监控也很重要，任务ID为7，由数据分析师负责，利用BI工具跟踪各项KPI的变化，以便及时调整策略。这个任务应该在活动期间持续进行，因此它的依赖性比较广泛，涉及到前面多个任务的结果。
+
+风险评估方面，除了之前提到的供应链备货不足和技术并发问题外，还要考虑到活动热度不及预期的可能性，毕竟市场竞争激烈，如果不能吸引足够多的用户参与，可能会影响整体成绩。
+
+监测的关键指标包括GMV、点击率（CTR）、转化率（CVR）和用户停留时长，这些都是衡量活动成功与否的重要标准。
+
+总的来说，这些任务需要合理安排顺序，确保每一步都有责任人跟进，同时做好风险管理，保证活动顺利进行。
+</think>
+
+```json
+{
+  "execution_plan": [
+    {
+      "task_id": 1,
+      "task": "制定营销预算",
+      "assigned_to": "首席财务官",
+      "instruction": "为618活动制定预算分配方案",
+      "expected_output": "包含各渠道预算占比的JSON",
+      "depends_on": [],
+      "priority": "P0"
+    },
+    {
+      "task_id": 2,
+      "task": "分析用户购买动机",
+      "assigned_to": "用户洞察官",
+      "instruction": "通过问卷与行为数据挖掘高转化用户特征",
+      "expected_output": "用户画像与关键洞察",
+      "depends_on": [],
+      "priority": "P0"
+    },
+    {
+      "task_id": 3,
+      "task": "生成爆款短视频脚本",
+      "assigned_to": "内容创作官",
+      "instruction": "基于用户洞察设计3个15秒短视频脚本",
+      "expected_output": "含分镜、台词、BGM的脚本",
+      "depends_on": [2],
+      "priority": "P1"
+    },
+    {
+      "task_id": 4,
+      "task": "优化广告投放策略",
+      "assigned_to": "广告优化官",
+      "instruction": "根据用户画像调整抖音与快手投放参数",
+      "expected_output": "A/B测试方案与预期CTR提升",
+      "depends_on": [2],
+      "priority": "P1"
+    },
+    {
+      "task_id": 5,
+      "task": "优化库存管理系统",
+      "assigned_to": "供应链经理",
+      "instruction": "开发智能预测模型以应对销售峰值",
+      "expected_output": "系统上线及历史销售数据整合报告
+2025-09-02 18:36:09,831 [ERROR] Core.Orchestrator: 任务分发失败: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 114, in on_plan_done
+    initiatives = plan_data.get("execution_plan", [])
+                  ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+2025-09-03 10:31:23,699 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-03 10:31:24,634 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-03 10:31:24,707 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-03 10:31:24,779 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-03 10:31:24,852 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-03 10:31:25,000 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-03 10:31:25,073 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-03 10:31:25,145 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-03 10:31:25,217 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-03 10:31:25,290 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-03 10:31:25,364 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-03 10:31:25,436 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-03 10:31:25,509 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-03 10:31:25,582 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-03 10:31:25,582 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-03 10:31:25,582 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-03 10:31:25,582 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-03 10:31:25,582 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-03 10:31:25,582 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-03 10:31:52,599 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-03 10:31:52,609 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-03 10:31:52,609 [INFO] Agent.CEO: CEO 决策完成
+2025-09-03 10:31:52,609 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 好，我需要帮助这位电商公司的CEO制定一个618大促的战略。首先，我要理解他们的目标是GMV达到1亿元，预算有500万元，团队包括CMO、CFO和营销各负责人，平台有抖音、小红书、天猫、京东。
+
+先做市场分析吧。现在市场竞争很激烈，尤其是在618期间，各大品牌都在发力。我们的竞争对手可能已经做了很多准备工作，所以我们要找到自己的优势点。内部来看，我们有一定的资源，但如何高效利用这些资源是个挑战。
+
+接下来，战略目标明确就是GMV破亿，这个必须分解到各个平台上。比如天猫和京东作为主要阵地，抖音和小红书则用来增加曝光和吸引新用户。
+
+任务分配方面，CMO负责整合营销计划，这样能统一品牌形象，同时在不同平台上有针对性的活动。CFO得管好预算，确保每一分钱都花在刀刃上，并且实时监控财务状况，避免超支或资金链问题。营销团队具体执行，比如短视频推广、直播带货这些，都是直接带动销售的好方法。
+
+风险评估也很重要。库存不足可能导致订单无法及时发货，影响用户体验，提前备货是关键。还有供应链的问题，特别是物流压力大的时候，可能会延迟配送，这时候加强与物流公司合作可以缓解这个问题。另外，流量成本高也是个隐患，要优化投放策略，提高转化率。
+
+最后，预期成果应该是通过精准营销和资源整合，在618期间实现GMV翻倍增长，提升品牌影响力，为后续发展打下基础。
+</think>
+
+```json
+{
+  "ceo_analysis": "目前市场正处于高度竞争状态，618大促期间消费者需求旺盛，竞品公司也在积极备战。我们必须抓住这一机会，通过精准营销和资源整合来提升销售额。考虑到我们的预算有限，需要合理分配资源，最大化每个渠道的效率。",
+  "strategic_goal": "618期间GMV达1亿元",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成详细计划，涵盖所有平台及时间节点",
+      "expected_output": "完整的IMC方案"
+    },
+    {
+      "task": "预算分配与管理",
+      "assigned_to": "CFO",
+      "instruction": "根据各平台ROI预测进行预算分配，并监控支出",
+      "expected_output": "详细的预算表和支出报告"
+    },
+    {
+      "task": "跨平台营销执行",
+      "assigned_to": "营销团队",
+      "instruction": "分别在抖音、小红书、天猫、京东开展促销活动，确保协同效应",
+      "expected_output": "每日营销数据报告"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足导致订单积压",
+      "mitigation_strategy": "提前备货并与供应商保持紧密沟通"
+    },
+    {
+      "risk": "物流延误影响客户满意度",
+      "mitigation_strategy": "加强与物流公司合作，预留应急运力"
+    },
+    {
+      "risk": "流量获取成本过高",
+      "mitigation_strategy": "优化广告投放策略，提高转化率"
+    }
+  ]
+}
+```
+2025-09-03 10:31:52,609 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我需要帮助这位电商公司的CEO制定一个618大促的战略。首先，我要理解他们的目标是GMV达到1亿元，预算有500万元，团队包括CMO、CFO和营销各负责人，平台有抖音、小红书、天猫、京东。
+
+先做... | 监听器数量: 1
+2025-09-03 10:31:52,610 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-03 10:31:52,610 [INFO] Core.Orchestrator: 解析 CEO 战略: 618期间GMV达1亿元
+2025-09-03 10:31:52,610 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 618期间GMV达1亿元
+2025-09-03 10:31:52,610 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '618期间GMV达1亿元', 'ceo_analysis': '目前市场正处于高度竞争状态，618大促期间消费者需求旺盛，竞品公司也在积极备战。我们必须抓住这一机会，通过精准营销和资源整合来提升销售额。考虑到我们的预算有限，需要合理分配资源，最大化每个渠道的效率。'}
+2025-09-03 10:32:30,404 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-03 10:32:30,406 [INFO] Agent.Planner: Agent 执行成功: PlannerAgent
+2025-09-03 10:32:30,406 [INFO] Agent.Planner: PlannerAgent 成功生成执行计划
+2025-09-03 10:32:30,406 [INFO] Core.Orchestrator: PlannerAgent 成功生成执行计划
+2025-09-03 10:32:30,406 [INFO] Core.EventBus: 发布事件 | 事件: PLAN_DONE | 数据: 好的，我现在要帮CEO制定一个详细的执行计划，以确保在618期间达到GMV 1亿元的目标。首先，我得理解当前的情况：市场竞争激烈，消费者需求旺盛，但预算有限，所以必须高效利用资源。
+
+第一步是分解战略... | 监听器数量: 1
+2025-09-03 10:32:30,406 [INFO] Core.Orchestrator: 收到 PLAN_DONE 事件，启动 TaskDispatcher, plan_json: 好的，我现在要帮CEO制定一个详细的执行计划，以确保在618期间达到GMV 1亿元的目标。首先，我得理解当前的情况：市场竞争激烈，消费者需求旺盛，但预算有限，所以必须高效利用资源。
+
+第一步是分解战略目标。CEO提到需要精准营销和资源整合，所以我应该从这两个方面入手。精准营销意味着了解用户，然后针对他们的特点进行推广；资源整合则涉及内部各部门的合作以及外部合作伙伴的支持。
+
+接下来，考虑具体的任务。首先是预算分配，这是整个计划的基础。没有明确的预算，其他工作都无法展开。因此，任务一应该是“制定营销预算”，由首席财务官负责，输出各渠道的预算比例，优先级最高，标记为P0。
+
+第二步是分析用户购买动机。这一步至关重要，因为只有深入了解用户的需求和痛点，才能制定有效的营销策略。用户洞察官需要通过问卷调查和数据分析来创建用户画像，并找出关键的转化点。这也属于P0任务，因为它直接影响后续的所有决策。
+
+第三步，在有了用户洞察后，就可以开始内容创作了。内容创作官需要根据这些洞察生成吸引人的短视频脚本，预计产出三个15秒的视频，包括分镜、台词和背景音乐。这个任务依赖于用户的分析结果，所以排在第三位，优先级降为P1。
+
+第四步是优化广告投放策略。广告优化官会根据用户画像调整抖音和快手上广告的内容和投放参数，进行A/B测试，看看哪种策略效果更好，从而提高点击率。同样，这也是P1任务，因为它依赖于之前的用户分析。
+
+现在，风险评估也很重要。供应链如果不能及时备货，可能会导致订单无法完成，影响GMV。另外，技术系统在高流量下的稳定性也是一个问题，支付功能可能出现故障，影响用户体验和销售转化。
+
+最后，监控KPIs是必不可少的。GMV当然是核心指标，但同时还要关注CTR（点击率）、CVR（转化率）和用户停留时长，这些都是衡量活动效果的重要指标。
+
+总的来说，这个计划涵盖了从预算到内容再到广告优化的关键步骤，同时识别并准备应对潜在的风险，确保整个活动顺利进行。
+</think>
+
+```json
+{
+  "execution_plan": [
+    {
+      "task_id": 1,
+      "task": "制定营销预算",
+      "assigned_to": "首席财务官",
+      "instruction": "为618活动制定预算分配方案",
+      "expected_output": "包含各渠道预算占比的JSON",
+      "depends_on": [],
+      "priority": "P0"
+    },
+    {
+      "task_id": 2,
+      "task": "分析用户购买动机",
+      "assigned_to": "用户洞察官",
+      "instruction": "通过问卷与行为数据挖掘高转化用户特征",
+      "expected_output": "用户画像与关键洞察",
+      "depends_on": [],
+      "priority": "P0"
+    },
+    {
+      "task_id": 3,
+      "task": "生成爆款短视频脚本",
+      "assigned_to": "内容创作官",
+      "instruction": "基于用户洞察设计3个15秒短视频脚本",
+      "expected_output": "含分镜、台词、BGM的脚本",
+      "depends_on": [2],
+      "priority": "P1"
+    },
+    {
+      "task_id": 4,
+      "task": "优化广告投放策略",
+      "assigned_to": "广告优化官",
+      "instruction": "根据用户画像调整抖音与快手投放参数",
+      "expected_output": "A/B测试方案与预期CTR提升",
+      "depends_on": [2],
+      "priority": "P1"
+    }
+  ],
+  "risk_assessment": [
+    "供应链备货不足可能影响转化",
+    "技术并发压力可能导致支付失败"
+  ],
+  "monitoring_kpis": ["GMV", "CTR", "CVR", "用户停留时长"]
+}
+```
+2025-09-03 10:32:30,407 [INFO] Engine.TaskDispatcher: TaskDispatcher 初始化完成，共加载 15 个 Agent
+2025-09-03 10:32:30,407 [INFO] Engine.TaskDispatcher: 处理任务 [1]: '制定营销预算' → 分配给: 首席财务官
+2025-09-03 10:32:30,417 [ERROR] Core.Orchestrator: 任务分发失败: cannot access free variable 'context' where it is not associated with a value in enclosing scope
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\orchestrator.py", line 122, in on_plan_done
+    execution_results = dispatcher.dispatch(initiatives)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\task_dispatcher.py", line 84, in dispatch
+    **{k: v for k, v in task.items() if k not in context}
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\task_dispatcher.py", line 84, in <dictcomp>
+    **{k: v for k, v in task.items() if k not in context}
+                                                 ^^^^^^^
+NameError: cannot access free variable 'context' where it is not associated with a value in enclosing scope
+2025-09-03 10:35:36,622 [INFO] Core.EventBus: EventBus 初始化完成
+2025-09-03 10:35:37,442 [INFO] Agent.CMO: CMOAgent 初始化完成
+2025-09-03 10:35:37,510 [INFO] Agent.CFO: CFOAgent 初始化完成
+2025-09-03 10:35:37,578 [INFO] Agent.UserInsight: UserInsightAgent 初始化完成
+2025-09-03 10:35:37,645 [INFO] Agent.ContentCreator: ContentCreatorAgent 初始化完成
+2025-09-03 10:35:37,781 [INFO] Agent.SocialMedia: SocialMediaAgent 初始化完成
+2025-09-03 10:35:37,848 [INFO] Agent.GrowthHacker: GrowthHackerAgent 初始化完成
+2025-09-03 10:35:37,917 [INFO] Agent.CustomerService: CustomerServiceAgent 初始化完成
+2025-09-03 10:35:37,987 [INFO] Agent.Operations: OperationsAgent 初始化完成
+2025-09-03 10:35:38,056 [INFO] Agent.DataAnalyst: DataAnalystAgent 初始化完成
+2025-09-03 10:35:38,128 [INFO] Agent.SupplyChain: SupplyChainAgent 初始化完成
+2025-09-03 10:35:38,198 [INFO] Agent.TechOps: TechOpsAgent 初始化完成
+2025-09-03 10:35:38,269 [INFO] Agent.ProductManager: ProductManagerAgent 初始化完成
+2025-09-03 10:35:38,342 [INFO] Agent.Planner: PlannerAgent 初始化完成
+2025-09-03 10:35:38,342 [INFO] Core.Orchestrator: 已注册 15 个 Agent
+2025-09-03 10:35:38,342 [INFO] Core.Orchestrator: 事件监听绑定完成
+2025-09-03 10:35:38,342 [INFO] Core.Orchestrator: 启动营销决策流程
+2025-09-03 10:35:38,342 [INFO] Agent.CEO: CEO 接收到任务: {'user_request': '618大促要冲销量，目标GMV 1亿元'}
+2025-09-03 10:35:38,342 [INFO] Agent.CEO: 开始执行 Agent: CEOAgent, 输入: {'user_input': {'user_request': '618大促要冲销量，目标GMV 1亿元'}, 'budget': 500}
+2025-09-03 10:36:15,002 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-03 10:36:15,010 [INFO] Agent.CEO: Agent 执行成功: CEOAgent
+2025-09-03 10:36:15,010 [INFO] Agent.CEO: CEO 决策完成
+2025-09-03 10:36:15,010 [INFO] Core.Orchestrator: CEO 生成战略完成， ceo_result: 好，我现在需要帮助这位电商公司的CEO制定一个针对618大促的战略计划。首先，我得仔细理解用户的需求。他们的目标是在618期间实现GMV达到1亿元，预算为500万元，团队包括CMO、CFO和营销各负责人，平台有抖音、小红书、天猫和京东。
+
+首先，我要进行市场分析。当前市场竞争激烈，很多品牌都在争夺消费者注意力。尤其是这些电商平台，用户基数很大，但竞争也很强。竞争对手可能已经制定了各种促销策略，比如价格战、限时折扣等。我们需要找到自己的优势点，可能是产品独特性或者更好的用户体验。
+
+接下来是内部能力评估。公司目前是否有足够的库存来支持销售增长？供应链是否稳定？此外，团队的能力如何，特别是CMO和CFO能否协调各方资源，确保活动顺利进行？
+
+然后，战略目标明确，就是GMV达到1亿。这需要各个部门协同合作，精准投放广告，优化运营策略。
+
+任务分配方面，首先是整合营销计划，由CMO负责，三天内完成。这样可以确保所有渠道同步，提升品牌形象。接着， CFO需要做财务规划，控制成本同时最大化投资回报率。然后，数据分析师要实时监控各项指标，及时调整策略。最后，客服团队要做好准备，处理可能出现的问题订单，提升客户满意度。
+
+风险评估也是关键。库存不足可能导致失去销售机会，因此提前备货至关重要。另外，流量获取成本过高会影响利润，可以通过优化广告投放和内容创意来解决。转化率低则需要加强产品页面设计和优惠力度。物流延迟可能会损害声誉，选择可靠的物流公司并提前安排发货时间是必要的。
+
+总的来说，这个战略需要各部门紧密配合，灵活应对突发情况，才能在激烈的市场竞争中脱颖而出，达成GMV的目标。
+</think>
+
+```json
+{
+  "ceo_analysis": "当前市场处于高度竞争状态，尤其是在618大促期间，各大电商平台和品牌都会推出大量促销活动吸引消费者。我们的主要竞争对手已经在多个平台上展开了前期宣传，并且拥有较高的品牌知名度。然而，我们公司在产品质量和服务上有一定的优势，特别是在特定细分市场中表现突出。结合现有的资源，我们可以利用多平台联动的优势，通过精准营销和资源整合，争取在短时间内快速提升销售额。",
+  "strategic_goal": "618期间GMV达到1亿元",
+  "initiatives": [
+    {
+      "task": "制定整合营销计划",
+      "assigned_to": "CMO",
+      "instruction": "3天内完成跨平台整合营销方案，重点放在短视频平台和社交电商平台的联动上",
+      "expected_output": "详细IMC方案，包括内容策划、KOL合作、广告投放计划"
+    },
+    {
+      "task": "优化财务资源配置",
+      "assigned_to": "CFO",
+      "instruction": "根据营销计划，合理分配500万预算，确保资金使用效率最大化",
+      "expected_output": "详细的预算分配表及财务报告"
+    },
+    {
+      "task": "数据分析与实时监控",
+      "assigned_to": "数据分析师",
+      "instruction": "建立实时数据监控系统，跟踪各平台销售数据、转化率及ROI",
+      "expected_output": "每日销售报告及动态调整建议"
+    },
+    {
+      "task": "客户服务升级",
+      "assigned_to": "客服团队",
+      "instruction": "增加客服人员配置，优化售后服务流程，提高客户满意度",
+      "expected_output": "客户满意度提升至90%以上"
+    }
+  ],
+  "risk_assessment": [
+    {
+      "risk": "库存不足导致订单无法及时履行",
+      "mitigation_strategy": "提前做好库存盘点，确保热销产品的充足供应，并与供应商保持密切沟通，必要时启动应急采购机制"
+    },
+    {
+      "risk": "流量获取成本超出预期",
+      "mitigation_strategy": "采用AB测试优化广告投放策略，优先选择高转化率渠道，并考虑引入优质KOL进行联合推广以降低单次获客成本"
+    },
+    {
+      "risk": "活动效果未达预期",
+      "mitigation_strategy": "建立灵活的应急预案，在活动中期根据数据反馈迅速调整营销策略和资源配置"
+    },
+    {
+      "risk": "物流延迟影响客户体验",
+      "mitigation_strategy": "与多家知名物流公司合作，确保订单能够及时配送，并提供免费退换货服务以减少负面影响"
+    }
+  ]
+}
+```
+2025-09-03 10:36:15,011 [INFO] Core.EventBus: 发布事件 | 事件: CEO_DONE | 数据: 好，我现在需要帮助这位电商公司的CEO制定一个针对618大促的战略计划。首先，我得仔细理解用户的需求。他们的目标是在618期间实现GMV达到1亿元，预算为500万元，团队包括CMO、CFO和营销各负责... | 监听器数量: 1
+2025-09-03 10:36:15,011 [INFO] Core.Orchestrator: 收到 CEO_DONE 事件，启动 PlannerAgent
+2025-09-03 10:36:15,015 [INFO] Core.Orchestrator: 解析 CEO 战略: 618期间GMV达到1亿元
+2025-09-03 10:36:15,015 [INFO] Agent.Planner: PlannerAgent 开始制定执行计划，目标: 618期间GMV达到1亿元
+2025-09-03 10:36:15,015 [INFO] Agent.Planner: 开始执行 Agent: PlannerAgent, 输入: {'ceo_goal': '618期间GMV达到1亿元', 'ceo_analysis': '当前市场处于高度竞争状态，尤其是在618大促期间，各大电商平台和品牌都会推出大量促销活动吸引消费者。我们的主要竞争对手已经在多个平台上展开了前期宣传，并且拥有较高的品牌知名度。然而，我们公司在产品质量和服务上有一定的优势，特别是在特定细分市场中表现突出。结合现有的资源，我们可以利用多平台联动的优势，通过精准营销和资源整合，争取在短时间内快速提升销售额。'}
+2025-09-03 10:36:49,985 [INFO] httpx: HTTP Request: POST http://192.168.8.5:8000/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-03 10:36:49,986 [INFO] Agent.Planner: Agent 执行成功: PlannerAgent
+2025-09-03 10:36:49,986 [INFO] Agent.Planner: PlannerAgent 成功生成执行计划
+2025-09-03 10:36:49,986 [INFO] Core.Orchestrator: PlannerAgent 成功生成执行计划
+2025-09-03 10:36:49,986 [INFO] Core.EventBus: 发布事件 | 事件: PLAN_DONE | 数据: 好的，我现在需要帮用户解决一个关于制定618期间GMV达到1亿元的战略执行计划的问题。首先，我要理解用户的需求是什么。用户提供了一个战略目标和CEO的分析，还给了一个示例输出，要求我按照这个格式来生成... | 监听器数量: 1
+2025-09-03 10:36:49,986 [INFO] Core.Orchestrator: 收到 PLAN_DONE 事件，启动 TaskDispatcher, plan_json: 好的，我现在需要帮用户解决一个关于制定618期间GMV达到1亿元的战略执行计划的问题。首先，我要理解用户的需求是什么。用户提供了一个战略目标和CEO的分析，还给了一个示例输出，要求我按照这个格式来生成执行计划。
+
+接下来，我应该仔细阅读用户的查询内容。战略目标是618期间GMV达到1亿元。CEO提到市场竞争激烈，但公司有质量和服务的优势，特别是细分市场。资源方面有多平台联动的优势，可以利用精准营销和资源整合。
+
+然后，我要考虑如何将这个战略目标分解成具体的任务。通常，这样的项目会涉及到预算、用户分析、内容制作、广告优化等多个环节。每个任务都需要明确负责人、指令、期望输出以及依赖关系和优先级。
+
+首先，任务ID从1开始，第一个任务应该是制定营销预算，由首席财务官负责，这是基础，因为没有预算就无法进行后续工作。第二个任务是分析用户购买动机，这可能涉及用户洞察官，通过问卷和数据分析找出高转化用户的特点。
+
+第三个任务是生成爆款短视频脚本，这取决于第二步的结果，所以它的depends_on字段里要有任务2。第四个任务是优化广告投放策略，同样依赖于用户洞察的结果，因此也关联到任务2。这两个任务都是P1优先级，比前两个低一级。
+
+此外，风险评估部分需要考虑供应链和支付系统的技术问题，这些都是常见的潜在风险点。最后，监控KPI包括GMV、点击率、转化率和用户停留时间，这些指标能有效反映活动效果。
+
+现在，检查一下是否有遗漏的任务或步骤。比如，在广告投放后是否需要监测效果并及时调整？或者是否需要安排客服团队应对咨询量增加的情况？另外，物流和库存管理也是重要的一环，确保订单能够及时处理和配送，避免影响用户体验。
+
+考虑到这些因素，可能还需要添加更多的任务，例如物流协调、客户支持准备等，以全面覆盖整个活动流程。不过，根据用户提供的示例，他们只列出了四个任务，所以我暂时先按照他们的结构来组织。
+
+总结一下，我会按照以下步骤来构建执行计划：
+1. 制定营销预算
+2. 分析用户购买动机
+3. 根据分析结果生成视频脚本
+4. 优化广告策略
+
+同时，识别出的风险和关键绩效指标也需要详细列出，以帮助团队在执行过程中保持警惕并实时监控进展。
+</think>
+
+```json
+{
+  "execution_plan": [
+    {
+      "task_id": 1,
+      "task": "制定营销预算",
+      "assigned_to": "首席财务官",
+      "instruction": "为618活动制定预算分配方案",
+      "expected_output": "包含各渠道预算占比的JSON",
+      "depends_on": [],
+      "priority": "P0"
+    },
+    {
+      "task_id": 2,
+      "task": "分析用户购买动机",
+      "assigned_to": "用户洞察官",
+      "instruction": "通过问卷与行为数据挖掘高转化用户特征",
+      "expected_output": "用户画像与关键洞察",
+      "depends_on": [],
+      "priority": "P0"
+    },
+    {
+      "task_id": 3,
+      "task": "生成爆款短视频脚本",
+      "assigned_to": "内容创作官",
+      "instruction": "基于用户洞察设计3个15秒短视频脚本",
+      "expected_output": "含分镜、台词、BGM的脚本",
+      "depends_on": [2],
+      "priority": "P1"
+    },
+    {
+      "task_id": 4,
+      "task": "优化广告投放策略",
+      "assigned_to": "广告优化官",
+      "instruction": "根据用户画像调整抖音与快手投放参数",
+      "expected_output": "A/B测试方案与预期CTR提升",
+      "depends_on": [2],
+      "priority": "P1"
+    }
+  ],
+  "risk_assessment": [
+    "供应链备货不足可能影响转化",
+    "技术并发压力可能导致支付失败"
+  ],
+  "monitoring_kpis": ["GMV", "CTR", "CVR", "用户停留时长"]
+}
+```
+2025-09-03 10:36:49,989 [INFO] Engine.TaskDispatcher: TaskDispatcher 初始化完成，共加载 15 个 Agent
+2025-09-03 10:36:49,989 [INFO] Engine.TaskDispatcher: 处理任务 [1]: '制定营销预算' → 分配给: 首席财务官
+2025-09-03 10:36:49,991 [ERROR] Agent.CFO: CFOAgent.run() 参数 ceo_goal 必须是字符串，但得到: <class 'dict'>
+2025-09-03 10:36:49,991 [ERROR] Engine.TaskDispatcher: Agent CFO 执行任务失败: CFOAgent.run() 参数 ceo_goal 必须是字符串，但得到: <class 'dict'>
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\task_dispatcher.py", line 91, in dispatch
+    output = agent.run(context)  # 所有 Agent 必须支持 dict 输入
+             ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\cfo_agent.py", line 25, in run
+    raise TypeError(error_msg)
+TypeError: CFOAgent.run() 参数 ceo_goal 必须是字符串，但得到: <class 'dict'>
+2025-09-03 10:36:50,003 [INFO] Engine.TaskDispatcher: 处理任务 [2]: '分析用户购买动机' → 分配给: 用户洞察官
+2025-09-03 10:36:50,003 [ERROR] Engine.TaskDispatcher: 未找到可执行此任务的 Agent (assigned_to: 用户洞察官, task: 分析用户购买动机)
+2025-09-03 10:36:50,003 [INFO] Engine.TaskDispatcher: 处理任务 [3]: '生成爆款短视频脚本' → 分配给: 内容创作官
+2025-09-03 10:36:50,003 [ERROR] Engine.TaskDispatcher: Agent ContentCreator 执行任务失败: ContentCreatorAgent.run() missing 1 required positional argument: 'tone'
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\task_dispatcher.py", line 91, in dispatch
+    output = agent.run(context)  # 所有 Agent 必须支持 dict 输入
+             ^^^^^^^^^^^^^^^^^^
+TypeError: ContentCreatorAgent.run() missing 1 required positional argument: 'tone'
+2025-09-03 10:36:50,004 [INFO] Engine.TaskDispatcher: 处理任务 [4]: '优化广告投放策略' → 分配给: 广告优化官
+2025-09-03 10:36:50,004 [ERROR] Agent.GrowthHacker: GrowthHackerAgent.run() 参数 funnel_issue 必须是字符串，但得到: <class 'dict'>
+2025-09-03 10:36:50,004 [ERROR] Engine.TaskDispatcher: Agent GrowthHacker 执行任务失败: GrowthHackerAgent.run() 参数 funnel_issue 必须是字符串，但得到: <class 'dict'>
+Traceback (most recent call last):
+  File "D:\tfzk\workspace\smart-marketing-agents\engine\task_dispatcher.py", line 91, in dispatch
+    output = agent.run(context)  # 所有 Agent 必须支持 dict 输入
+             ^^^^^^^^^^^^^^^^^^
+  File "D:\tfzk\workspace\smart-marketing-agents\agents\growth_hacker.py", line 26, in run
+    raise TypeError(error_msg)
+TypeError: GrowthHackerAgent.run() 参数 funnel_issue 必须是字符串，但得到: <class 'dict'>
+2025-09-03 10:36:50,012 [INFO] Core.Orchestrator: 所有任务执行完成

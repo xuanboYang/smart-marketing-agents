@@ -1,0 +1,16 @@
+llm:
+  model_name: "glm-4"
+  api_key: "empty"
+  base_url: "http://192.168.8.5:8000/v1"
+
+platforms:
+  douyin:
+    access_token: "your-douyin-token"
+    advertiser_id: "your-advertiser-id"
+  xiaohongshu:
+    app_id: "your-app-id"
+    secret: "your-secret"
+  customer_system:
+    webhook_url: "https://your-crm.com/webhook"
+
+budget: 5000000
