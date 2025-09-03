@@ -1,6 +1,6 @@
-# agents/cmo.py
-from deprecated import deprecated
+# agents/cmo_agent.py
 
+from deprecated import deprecated
 from .base_agent import BaseAgent
 import logging
 
@@ -8,40 +8,71 @@ import logging
 logger = logging.getLogger("Agent.CMO")
 
 
-@deprecated(version='1.0', reason="无效，暂停使用。")
+@deprecated(version='1.0', reason="已由 CFOAgent 和 GrowthHackerAgent 分拆职责")
 class CMOAgent(BaseAgent):
+    """
+    CMOAgent：首席营销官代理，负责制定整体营销战略
+    """
+
     def __init__(self, config: dict):
-        super().__init__("prompts/cmo.yaml", config)
+        super().__init__(prompt_path="prompts/cmo.yaml", config=config)
         self.logger = logging.getLogger("Agent.CMO")
         self.logger.info("CMOAgent 初始化完成")
 
-    def run(self, input_data: dict) -> str:
+    def run(self, context: dict) -> dict:
         """
-        执行 CMO 任务
-        :param input_data: 包含 ceo_goal 等信息
-        :return: JSON 格式的营销计划字符串
+        统一接口：输入 dict，输出 dict
+        :param context: 包含任务上下文，例如：
+                        {
+                          "ceo_goal": "618期间GMV达1亿",
+                          "task": "制定整体营销策略",
+                          "instruction": "输出包含渠道、预算、节奏的营销计划"
+                        }
+        :return: 结构化结果
         """
-        # ✅ 输入验证
-        if not isinstance(input_data, dict):
-            error_msg = f"CMOAgent.run() 接收的 input_data 必须是 dict，但得到: {type(input_data)}"
-            logger.error(error_msg)
-            raise TypeError(error_msg)
+        # === 1. 提取参数 ===
+        ceo_goal = context.get("ceo_goal", "")
+        task = context.get("task", "")
+        instruction = context.get("instruction", "")
 
-        ceo_goal = input_data.get("ceo_goal")
-        if not ceo_goal:
-            logger.warning("CMOAgent.run() 缺少 'ceo_goal' 字段，使用默认目标")
+        # === 2. 参数校验（软校验）===
+        if not isinstance(ceo_goal, str):
+            error_msg = f"CMOAgent.run() 参数 ceo_goal 必须是字符串，但得到: {type(ceo_goal)}"
+            logger.error(error_msg)
+            return {
+                "status": "failed",
+                "error": error_msg,
+                "output": None
+            }
+
+        if not ceo_goal.strip():
+            logger.warning("ceo_goal 为空，使用默认目标")
             ceo_goal = "提升品牌影响力和用户增长"
 
-        # ✅ 记录执行日志
-        self.logger.info(f"CMOAgent 开始执行，目标: {ceo_goal}")
+        clean_goal = ceo_goal.strip()
+        log_goal = self._truncate(clean_goal)
+        self.logger.info(f"CMOAgent 开始执行，目标: {log_goal}")
 
+        # === 3. 构造 LLM 输入 ===
+        input_data = {
+            "ceo_goal": clean_goal,
+            "task": task,
+            "instruction": instruction
+        }
+
+        # === 4. 调用 LLM 执行 ===
         try:
-            print(f"input_data: {input_data}")
-            # ✅ 调用父类 execute
-            result = self.execute(input_data)
-            self.logger.info("CMOAgent 执行成功")
-            return result
-
+            result = self.execute_llm_chain(input_data)
+            self.logger.info("CMOAgent 成功生成营销计划")
+            return {
+                "status": "success",
+                "output": result,
+                "marketing_strategy": result  # 可解析为 JSON
+            }
         except Exception as e:
             self.logger.error(f"CMOAgent 执行失败: {str(e)}", exc_info=True)
-            raise
+            return {
+                "status": "failed",
+                "error": str(e),
+                "output": None
+            }

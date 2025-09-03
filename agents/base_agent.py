@@ -41,7 +41,7 @@ class BaseAgent:
             api_key=llm_config['api_key'],
             base_url=llm_config['base_url'],
             temperature=llm_config.get('temperature', 0.7),
-            timeout=llm_config.get('timeout', 30)
+            timeout=llm_config.get('timeout', 300)
         )
         self.parser = StrOutputParser()
 
